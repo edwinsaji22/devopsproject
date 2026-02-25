@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:0.5s;
+background:linear-gradient(135deg,#2193b0,#6dd5ed);
+color:white;
+}
+
+.container{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+width:350px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2{
+margin-bottom:20px;
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:15px;
+background:linear-gradient(45deg,#ff6a00,#ee0979);
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.result{
+margin-top:20px;
+font-size:1.1rem;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>🌦 Weather Dashboard</h2>
+
+<input type="text" id="city" placeholder="Enter City Name">
+<input type="number" id="temp" placeholder="Temperature (°C)">
+<input type="number" id="humidity" placeholder="Humidity (%)">
+
+<select id="condition">
+<option>Sunny</option>
+<option>Rainy</option>
+<option>Cloudy</option>
+<option>Stormy</option>
+</select>
+
+<button onclick="showWeather()">Show Weather</button>
+
+<div class="result" id="output"></div>
+
+</div>
+
+<script>
+function showWeather(){
+
+let city=document.getElementById("city").value;
+let temp=document.getElementById("temp").value;
+let humidity=document.getElementById("humidity").value;
+let condition=document.getElementById("condition").value;
+
+let message="";
+
+if(condition==="Sunny"){
+document.body.style.background="linear-gradient(135deg,#f7971e,#ffd200)";
+message="☀ Sunny Day in "+city;
+}
+else if(condition==="Rainy"){
+document.body.style.background="linear-gradient(135deg,#373B44,#4286f4)";
+message="🌧 Rainy Weather in "+city;
+}
+else if(condition==="Cloudy"){
+document.body.style.background="linear-gradient(135deg,#757f9a,#d7dde8)";
+message="☁ Cloudy Sky in "+city;
+}
+else{
+document.body.style.background="linear-gradient(135deg,#141E30,#243B55)";
+message="⛈ Storm Alert in "+city;
+}
+
+document.getElementById("output").innerHTML=
+message+"<br>Temperature: "+temp+"°C<br>Humidity: "+humidity+"%";
+}
+</script>
+
+</body>
+</html>
